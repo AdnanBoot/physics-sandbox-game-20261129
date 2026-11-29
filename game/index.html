@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOPPLEWORKS — Physics Sandbox</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <div class="tb-row">
+        <div class="brand">TOPPLEWORKS</div>
+        <div class="tb-group" id="tool-buttons">
+          <button class="tb-btn active" data-tool="box"><span class="hk">1</span>Box</button>
+          <button class="tb-btn" data-tool="ball"><span class="hk">2</span>Ball</button>
+          <button class="tb-btn" data-tool="beam"><span class="hk">3</span>Beam</button>
+          <button class="tb-btn" data-tool="grab"><span class="hk">4</span>Grab</button>
+          <button class="tb-btn" data-tool="bomb"><span class="hk">5</span>Bomb</button>
+          <button class="tb-btn" data-tool="rain"><span class="hk">6</span>Rain</button>
+          <button class="tb-btn" data-tool="rope"><span class="hk">7</span>Rope</button>
+          <button class="tb-btn" data-tool="erase"><span class="hk">8</span>Erase</button>
+        </div>
+        <div class="tb-group" id="mat-buttons">
+          <button class="mat-btn active" data-mat="wood"><i class="swatch wood"></i>Wood</button>
+          <button class="mat-btn" data-mat="steel"><i class="swatch steel"></i>Steel</button>
+          <button class="mat-btn" data-mat="rubber"><i class="swatch rubber"></i>Rubber</button>
+          <button class="mat-btn" data-mat="ice"><i class="swatch ice"></i>Ice</button>
+          <button class="mat-btn" data-mat="tnt"><i class="swatch tnt"></i>TNT</button>
+        </div>
+        <div class="hud-pills" id="hud">
+          <span class="pill">Stars <b id="hud-stars">0/3</b></span>
+          <span class="pill">Bodies <b id="hud-bodies">0</b></span>
+          <span class="pill">Score <b id="hud-score">0</b></span>
+        </div>
+      </div>
+      <div class="tb-row tb-sub">
+        <div class="tb-group" id="build-buttons">
+          <button class="act-btn accent" data-action="wrecking">Wrecking Ball</button>
+          <button class="act-btn" data-action="tower">Tower</button>
+          <button class="act-btn" data-action="pyramid">Pyramid</button>
+          <button class="act-btn" data-action="bridge">Bridge</button>
+          <button class="act-btn" data-action="castle">Castle</button>
+          <button class="act-btn" data-action="cart">Ramp+Cart</button>
+        </div>
+        <div class="tb-group" id="ctrl-buttons">
+          <button class="act-btn" data-action="pause" id="btn-pause">Pause</button>
+          <button class="act-btn" data-action="slowmo" id="btn-slowmo">Slow-Mo</button>
+          <button class="act-btn" data-action="gravity" id="btn-gravity">Grav ▼</button>
+          <button class="act-btn" data-action="mute" id="btn-mute">Sound</button>
+          <button class="act-btn" data-action="reset">Reset (R)</button>
+          <button class="act-btn danger" data-action="clear">Clear</button>
+        </div>
+      </div>
+    </header>
+
+    <canvas id="world" width="1280" height="720"></canvas>
+
+    <div id="start-overlay">
+      <div class="overlay-card">
+        <h1>TOPPLEWORKS</h1>
+        <p class="subtitle">Click a tool and play — knock down all 3 stars!</p>
+        <div class="controls-grid">
+          <div><b>1–8</b> Select tool (Box, Ball, Beam, Grab, Bomb, Rain, Rope, Erase)</div>
+          <div><b>Q</b> Cycle material (Wood, Steel, Rubber, Ice, TNT)</div>
+          <div><b>A / D</b> or <b>← / →</b> Drive wheeled cart</div>
+          <div><b>Space</b> Pause &nbsp;•&nbsp; <b>G</b> Flip Gravity &nbsp;•&nbsp; <b>R</b> Reset &nbsp;•&nbsp; <b>M</b> Mute</div>
+        </div>
+        <button id="btn-start">START SANDBOX</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
