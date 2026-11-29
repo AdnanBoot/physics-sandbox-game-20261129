@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1-cover",
+    "query": "?shot=cover&seed=1",
+    "description": "Mid-collapse cover shot: wrecking ball smashing tall tower, cart rolling, star falling"
+  },
+  {
+    "name": "2-build",
+    "query": "?shot=build&seed=1",
+    "description": "Finished construction: castle and bridge with wheeled cart and stars in place"
+  },
+  {
+    "name": "3-blast",
+    "query": "?shot=blast&seed=1",
+    "description": "TNT chain explosion mid-blast with shockwave ring, flash, debris, and scorch marks"
+  },
+  {
+    "name": "4-rain",
+    "query": "?shot=rain&seed=1",
+    "description": "Shape-rain pile-up with grabbed body throw trajectory and All Stars Down banner"
+  }
+]
