@@ -35,12 +35,12 @@ export function runShotScene({
     for (let i = 0; i < 16; i++) stepSimulation(fixed);
 
     // Launch wrecking ball from upper-left into the tower + drive cart
-    const { ball } = scene.spawnWreckingBall(635, 92, 415, 225);
-    ball.vx = 240;
-    for (let i = 0; i < 42; i++) {
+    const { ball } = scene.spawnWreckingBall(720, 92, 560, 235);
+    ball.vx = 540;
+    for (let i = 0; i < 36; i++) {
       for (const w of scene.cartWheels) {
         world.wakeBody(w);
-        w.omega = 13;
+        w.omega = 15;
       }
       stepSimulation(fixed);
     }
@@ -66,10 +66,10 @@ export function runShotScene({
     scene.spawnBox(900, world.floorY - 24, 42, 42, 'tnt');
     for (let i = 0; i < 14; i++) stepSimulation(fixed);
 
-    triggerBlast(830, world.floorY - 40, 230, 1850);
-    for (let i = 0; i < 7; i++) stepSimulation(fixed);
+    triggerBlast(830, world.floorY - 40, 230, 1950);
+    for (let i = 0; i < 11; i++) stepSimulation(fixed);
     // Fresh secondary blast on frame for visible ring + flash
-    fx.spawnExplosion(865, world.floorY - 105, 195);
+    fx.spawnExplosion(865, world.floorY - 125, 205);
   } else if (shotName === 'rain') {
     setTool('grab');
     setMaterial('rubber');
