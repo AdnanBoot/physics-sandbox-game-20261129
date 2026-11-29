@@ -14,7 +14,7 @@ export class PhysicsWorld {
     this.onImpact = null;
     this.cellSize = 84;
     this.substeps = 2;
-    this.iterations = 8;
+    this.iterations = 12;
     this.time = 0;
   }
 
@@ -584,14 +584,14 @@ export class PhysicsWorld {
 
         const bounce = vn < -65 ? -rest * vn : 0;
         const bias = (percent / dt) * Math.max(0, c.pen - slop);
-        let dJn = ((-vn + bounce + bias) / kN) / cCount;
+        let dJn = (-vn + bounce + bias) / kN;
         const oldJn = c.jn;
         c.jn = Math.max(0, oldJn + dJn);
         dJn = c.jn - oldJn;
 
         if (dJn > 0) {
-          if (A.sleeping && dJn > 2.5) this.wakeBody(A);
-          if (B.sleeping && dJn > 2.5) this.wakeBody(B);
+          if (A.sleeping && (dJn > 18 || -vn > 35)) this.wakeBody(A);
+          if (B.sleeping && (dJn > 18 || -vn > 35)) this.wakeBody(B);
 
           if (reportImpact && this.onImpact && -vn > 95) {
             this.onImpact(A, B, -vn * (1 / (A.invMass + B.invMass)), c);
@@ -623,7 +623,7 @@ export class PhysicsWorld {
         const kT = A.invMass + B.invMass + rACrossT * rACrossT * A.invInertia + rBCrossT * rBCrossT * B.invInertia;
         if (kT <= 1e-9) continue;
 
-        let dJt = (-vt / kT) / cCount;
+        let dJt = -vt / kT;
         const maxJt = mu * c.jn;
         const oldJt = c.jt;
         c.jt = Math.max(-maxJt, Math.min(maxJt, oldJt + dJt));
